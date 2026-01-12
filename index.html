@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microeconomics Exam Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        #resetBtn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        #resetBtn:hover {
+            background-color: #2980b9;
+        }
+        
+        #showAllBtn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        #showAllBtn:hover {
+            background-color: #27ae60;
+        }
+        
+        #hideAllBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #hideAllBtn:hover {
+            background-color: #c0392b;
+        }
+        
+        #jumpToQuestion {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        #jumpToQuestion:hover {
+            background-color: #8e44ad;
+        }
+        
+        .jump-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        #questionJump {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 80px;
+        }
+        
+        .question-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .question-number {
+            background-color: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .question-status {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .unanswered {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: #3498db;
+            background-color: #f8fafc;
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background-color: #e3f2fd;
+        }
+        
+        .option.correct-answer {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        
+        .option.incorrect-answer {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .correct-feedback {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+        
+        .incorrect-feedback {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .show-answer {
+            background-color: transparent;
+            color: #3498db;
+            border: 1px solid #3498db;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .show-answer:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .jump-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Microeconomics Exam Practice</h1>
+            <p class="subtitle">Test your knowledge with these randomized answer choices. Try to get all questions correct!</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalQuestions">0</div>
+                    <div class="stat-label">Total Questions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="unansweredCount">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="resetBtn">Reset All Answers</button>
+                <button id="showAllBtn">Show All Answers</button>
+                <button id="hideAllBtn">Hide All Answers</button>
+                <button id="jumpToQuestion">Jump to Question</button>
+            </div>
+            
+            <div class="jump-container">
+                <input type="number" id="questionJump" min="1" max="200" placeholder="Question #">
+            </div>
+        </header>
+        
+        <main id="questionsList">
+            <!-- Questions will be dynamically inserted here -->
+        </main>
+        
+        <footer>
+            <p>Designed for effective microeconomics exam preparation. Answer choices are randomized each time you reset.</p>
+            <p>Good luck with your studies!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Questions data - all 200 questions from the provided Excel content
+        const questionsData = [
+            {
+                "question": "What is the main goal of a typical company in a market economy?",
+                "correct": "To make the highest possible profit.",
+                "incorrect": ["To have the largest number of employees.", "To pay the highest possible salaries.", "To sell its products at the lowest price.", "To provide free services to the community."]
+            },
+            {
+                "question": "According to the economic theory, what is a 'firm'?",
+                "correct": "An organization that uses resources to produce goods and services for sale.",
+                "incorrect": ["A group of friends who start a business together.", "Any place where people work.", "A government organization that controls prices.", "A non-profit organization."]
+            },
+            {
+                "question": "Which management function involves setting goals and deciding how to achieve them?",
+                "correct": "Planning",
+                "incorrect": ["Organizing", "Leading", "Controlling", "Staffing"]
+            },
+            {
+                "question": "The problem that occurs when a company's managers have different goals than its owners is called:",
+                "correct": "Principal-Agent Problem",
+                "incorrect": ["Market Failure", "Price Discrimination", "Budget Deficit", "Consumer Surplus"]
+            },
+            {
+                "question": "What does the word 'satisficing' mean in business?",
+                "correct": "Making a decision that is 'good enough' rather than perfect.",
+                "incorrect": ["Always choosing the cheapest option.", "Making customers happy with a product.", "Maximizing sales at any cost.", "Creating a detailed business plan."]
+            },
+            {
+                "question": "What is the most important characteristic of a successful entrepreneur?",
+                "correct": "Willingness to take risks",
+                "incorrect": ["Having a lot of money at the start", "Coming from a rich family", "Having a university degree", "Avoiding all possible risks"]
+            },
+            {
+                "question": "What is a major disadvantage of a sole proprietorship?",
+                "correct": "The owner has unlimited personal liability for business debts.",
+                "incorrect": ["It is very difficult to start.", "It always has low profits.", "It requires at least five people to begin.", "Its profits are taxed twice."]
+            },
+            {
+                "question": "What is the key advantage of a corporation (limited company)?",
+                "correct": "The owners have limited liability.",
+                "incorrect": ["It is the easiest type of business to start.", "It does not pay any taxes.", "All owners must manage the business.", "It has very few government rules."]
+            },
+            {
+                "question": "In a general partnership, who is responsible for the business debts?",
+                "correct": "All partners with their personal wealth.",
+                "incorrect": ["Only the partner who made the debt.", "The government.", "The bank that gave the loan.", "Only the employees of the business."]
+            },
+            {
+                "question": "A business franchise is an arrangement where:",
+                "correct": "A person buys the right to use a famous brand's name and system.",
+                "incorrect": ["A company becomes a monopoly.", "The government takes control of a private company.", "Two companies merge into one.", "A company sells its products only online."]
+            },
+            {
+                "question": "In economics, what is a 'commodity'?",
+                "correct": "A basic good that is interchangeable with other goods of the same type.",
+                "incorrect": ["A very expensive and rare product.", "A service like a haircut or a taxi ride.", "A product made by a monopoly.", "A new and innovative technology."]
+            },
+            {
+                "question": "What does 'value in exchange' mean?",
+                "correct": "What a good can be traded for in the market.",
+                "incorrect": ["The personal satisfaction from consuming a good.", "The original cost of producing a good.", "The sentimental attachment to a good.", "The price set by the government."]
+            },
+            {
+                "question": "What is the primary function of money?",
+                "correct": "To act as a medium of exchange.",
+                "incorrect": ["To be a beautiful object for collection.", "To increase economic inequality.", "To make banks rich.", "To be used only for saving."]
+            },
+            {
+                "question": "When we say money is a 'unit of account', it means:",
+                "correct": "It provides a common measure for stating prices.",
+                "incorrect": ["It is stored in a bank account.", "It is used to calculate government debt.", "It is the main target for businesses.", "It is the same as a commodity."]
+            },
+            {
+                "question": "What gives modern 'fiat money' its value?",
+                "correct": "Government decree and public trust.",
+                "incorrect": ["Its value in gold.", "Its value in silver.", "The paper it is printed on.", "The international stock market."]
+            },
+            {
+                "question": "What is a 'market' in economics?",
+                "correct": "Any arrangement that allows buyers and sellers to exchange things.",
+                "incorrect": ["A physical place like a supermarket.", "Only an online platform like Amazon.", "A government agency that controls trade.", "A place where only goods are sold, not services."]
+            },
+            {
+                "question": "What is the main role of market infrastructure?",
+                "correct": "To support and make market transactions easier and safer.",
+                "incorrect": ["To increase taxes for the government.", "To make products more expensive.", "To help only large corporations.", "To replace the function of the market."]
+            },
+            {
+                "question": "A stock exchange is an example of market infrastructure because it:",
+                "correct": "Provides a platform for buying and selling company shares.",
+                "incorrect": ["Produces goods for consumers.", "Sets prices for all products in a country.", "Is owned and operated by the government.", "Gives free money to investors."]
+            },
+            {
+                "question": "Which institution helps to ensure that contracts are enforced?",
+                "correct": "The legal system / courts",
+                "incorrect": ["The central bank", "The ministry of education", "Local grocery stores", "International organizations"]
+            },
+            {
+                "question": "How do good transportation systems help a market economy?",
+                "correct": "They allow goods to be moved quickly and cheaply from producers to consumers.",
+                "incorrect": ["They only create jobs for construction workers.", "They make traveling for vacation easier.", "They are the main source of government income.", "They prevent imports."]
+            },
+            {
+                "question": "What is the key characteristic of a perfectly competitive market?",
+                "correct": "Many buyers and sellers, none can influence price.",
+                "incorrect": ["Only one seller controls the market.", "Companies spend a lot on advertising.", "Products are very different.", "Government sets price."]
+            },
+            {
+                "question": "How is price determined in perfect competition?",
+                "correct": "By total supply and demand.",
+                "incorrect": ["By the largest company.", "By all buyers.", "By the government.", "By the first firm."]
+            },
+            {
+                "question": "What is a 'price taker'?",
+                "correct": "A firm that accepts the market price.",
+                "incorrect": ["A consumer who always pays asking price.", "A government official.", "A large company that sets prices.", "A seller who always lowers prices."]
+            },
+            {
+                "question": "Long‑run economic profit in perfect competition is:",
+                "correct": "Zero (normal profit)",
+                "incorrect": ["Very high", "Always negative", "Constantly changing", "Government‑set"]
+            },
+            {
+                "question": "A farmer selling homogeneous wheat is in:",
+                "correct": "Perfect Competition",
+                "incorrect": ["Monopoly", "Oligopoly", "Monopolistic Competition", "Mixed market"]
+            },
+            {
+                "question": "Main characteristic of monopoly:",
+                "correct": "One seller, no close substitutes.",
+                "incorrect": ["Many sellers.", "Only two sellers.", "Identical products.", "Easy entry."]
+            },
+            {
+                "question": "What is a 'barrier to entry'?",
+                "correct": "Anything making entry difficult.",
+                "incorrect": ["Tax on imports.", "Wall around a factory.", "Law helping new firms.", "Gov payment."]
+            },
+            {
+                "question": "Goal of antitrust regulation:",
+                "correct": "Promote competition & prevent unfair practices.",
+                "incorrect": ["Help monopolies grow.", "Set all prices.", "Reduce number of firms.", "Protect companies."]
+            },
+            {
+                "question": "Controlling a key resource leads to:",
+                "correct": "Barrier to entry creating monopoly.",
+                "incorrect": ["Perfect competition.", "Highly competitive market.", "Government policy.", "Low profits."]
+            },
+            {
+                "question": "Why are monopolies bad for consumers?",
+                "correct": "Higher prices & lower quality.",
+                "incorrect": ["Best quality.", "Most jobs.", "Lowest prices.", "Loved by customers."]
+            },
+            {
+                "question": "Key feature of monopolistic competition?",
+                "correct": "Many firms selling differentiated products.",
+                "incorrect": ["One firm only.", "Few firms.", "Identical products.", "Gov controls prices."]
+            },
+            {
+                "question": "How do firms differentiate products?",
+                "correct": "Advertising, branding, quality differences.",
+                "incorrect": ["Sell identical product.", "Agree on same price.", "Ask for gov license.", "Sell only online."]
+            },
+            {
+                "question": "Restaurants in a city are:",
+                "correct": "Monopolistic Competition",
+                "incorrect": ["Perfect Competition", "Oligopoly", "Monopoly", "Planned economy"]
+            },
+            {
+                "question": "Long‑run profits in monopolistic competition:",
+                "correct": "Fall to zero due to entry.",
+                "incorrect": ["Very high.", "Always negative.", "Gov‑set.", "Shared with consumers."]
+            },
+            {
+                "question": "Non‑price competition means:",
+                "correct": "Competing through advertising, quality, service.",
+                "incorrect": ["Secret price fixing.", "Gov bans price changes.", "Only in monopoly.", "Selling below cost."]
+            },
+            {
+                "question": "Oligopoly is:",
+                "correct": "Market dominated by few large firms.",
+                "incorrect": ["Single firm.", "Many small firms.", "No entry barriers.", "Identical products."]
+            },
+            {
+                "question": "What is a cartel?",
+                "correct": "Formal agreement to set price/output.",
+                "incorrect": ["Type of product.", "Government agency.", "Small entrant firm.", "Competition law."]
+            },
+            {
+                "question": "Mutual interdependence means:",
+                "correct": "Firms' decisions depend on rivals.",
+                "incorrect": ["Depend on gov.", "Firms independent.", "Consumers depend on firms.", "Product is homogeneous."]
+            },
+            {
+                "question": "Kinked demand curve model:",
+                "correct": "Rivals match price cuts but not increases.",
+                "incorrect": ["Perfect competition model.", "Monopoly model.", "Game theory.", "Consumer choice."]
+            },
+            {
+                "question": "Mobile operators market is:",
+                "correct": "Oligopoly",
+                "incorrect": ["Perfect competition", "Monopoly", "Monopolistic competition", "Pure market"]
+            },
+            {
+                "question": "Land as factor of production:",
+                "correct": "All natural resources.",
+                "incorrect": ["Only physical land.", "Money to start business.", "Tools & machines.", "Human effort."]
+            },
+            {
+                "question": "Price paid for land:",
+                "correct": "Rent",
+                "incorrect": ["Wage", "Interest", "Profit", "Salary"]
+            },
+            {
+                "question": "Why economic rent exists?",
+                "correct": "Land supply is fixed.",
+                "incorrect": ["Demand always decreasing.", "Gov sets high price.", "Land is man‑made.", "All land equally productive."]
+            },
+            {
+                "question": "Demand for land is:",
+                "correct": "Derived demand.",
+                "incorrect": ["Primary demand.", "Independent demand.", "Consumer demand.", "Gov demand."]
+            },
+            {
+                "question": "If housing demand rises, land rent:",
+                "correct": "Increases.",
+                "incorrect": ["Decreases.", "Stays same.", "Becomes zero.", "Set by builders."]
+            },
+            {
+                "question": "Capital as factor:",
+                "correct": "Tools, machinery, buildings.",
+                "incorrect": ["Money for stocks.", "Natural resources.", "Raw materials.", "Profit."]
+            },
+            {
+                "question": "Price of capital:",
+                "correct": "Interest",
+                "incorrect": ["Rent", "Wage", "Profit", "Dividend"]
+            },
+            {
+                "question": "Main determinant of wage:",
+                "correct": "Marginal revenue product.",
+                "incorrect": ["Years of experience.", "Boss liking.", "Minimum wage.", "Company profit."]
+            },
+            {
+                "question": "Labor union goal:",
+                "correct": "Higher wages & better conditions.",
+                "incorrect": ["Increase profits.", "Replace management.", "Set prices.", "Manage operations."]
+            },
+            {
+                "question": "Human capital means:",
+                "correct": "Worker skills, knowledge, experience.",
+                "incorrect": ["Money invested.", "Machinery value.", "Population.", "Total capital owned by humans."]
+            },
+            {
+                "question": "What does the 'Lorenz Curve' show?",
+                "correct": "The degree of income inequality in a country.",
+                "incorrect": ["The relationship between inflation and unemployment.", "The total output of an economy.", "The demand for a product at different prices.", "The growth rate of the population."]
+            },
+            {
+                "question": "If the Lorenz Curve is a straight 45-degree line, what does it mean?",
+                "correct": "There is perfect income equality.",
+                "incorrect": ["There is extreme income inequality.", "The economy is in a recession.", "The government controls all income.", "Everyone is unemployed."]
+            },
+            {
+                "question": "The Gini coefficient is a number that measures:",
+                "correct": "Income inequality (0 = perfect equality, 1 = perfect inequality).",
+                "incorrect": ["The level of education in a country.", "The rate of economic growth.", "The percentage of people who are employed.", "The average income of a population."]
+            },
+            {
+                "question": "What is a 'progressive tax'?",
+                "correct": "A tax where the tax rate increases as income increases.",
+                "incorrect": ["A tax that is the same for everyone.", "A tax that decreases as income increases.", "A tax only on companies.", "A tax on imported goods."]
+            },
+            {
+                "question": "A government giving money to low-income families is an example of:",
+                "correct": "A transfer payment to reduce inequality.",
+                "incorrect": ["A tax increase.", "A policy to increase inflation.", "A loan that must be paid back.", "A payment for services rendered."]
+            },
+            {
+                "question": "What is a 'market failure'?",
+                "correct": "When the free market fails to allocate resources efficiently.",
+                "incorrect": ["When a company goes bankrupt.", "When the stock market crashes for a day.", "When a supermarket closes down.", "When consumers do not like a product."]
+            },
+            {
+                "question": "A negative externality occurs when:",
+                "correct": "A transaction imposes a cost on a third party not involved in the transaction.",
+                "incorrect": ["A company makes a loss.", "A product is too expensive.", "The government taxes a product.", "A consumer returns a product."]
+            },
+            {
+                "question": "Pollution from a factory affecting nearby residents is:",
+                "correct": "A negative externality.",
+                "incorrect": ["A positive externality.", "A private cost.", "A consumer benefit.", "A perfect market."]
+            },
+            {
+                "question": "How can a government correct a negative externality?",
+                "correct": "By imposing a tax on the producer.",
+                "incorrect": ["By giving a subsidy.", "By setting a max price.", "By ignoring the problem.", "By banning production."]
+            },
+            {
+                "question": "Education creates a positive externality because:",
+                "correct": "It benefits society as a whole.",
+                "incorrect": ["It only benefits the teacher.", "It is expensive.", "It makes people less productive.", "It is only a private benefit."]
+            },
+            {
+                "question": "What is 'risk'?",
+                "correct": "Outcome unknown, probabilities known.",
+                "incorrect": ["Everything is certain.", "Guaranteed profit.", "Same as loss.", "A government policy."]
+            },
+            {
+                "question": "What is 'uncertainty'?",
+                "correct": "Outcome unknown, probabilities unknown.",
+                "incorrect": ["Outcome known.", "Another word for risk.", "Insurance.", "Profit calculation."]
+            },
+            {
+                "question": "Why do people buy insurance?",
+                "correct": "To protect against financial loss.",
+                "incorrect": ["To make profit.", "Required for all.", "Avoid taxes.", "Increase risk."]
+            },
+            {
+                "question": "Expected value is:",
+                "correct": "Weighted average of outcomes.",
+                "incorrect": ["What you hope.", "Actual outcome.", "Gov set value.", "Most expensive outcome."]
+            },
+            {
+                "question": "A risk‑averse person:",
+                "correct": "Prefers certainty over equal EV gamble.",
+                "incorrect": ["Risk neutral.", "Risk loving.", "Gambler.", "Entrepreneur."]
+            },
+            {
+                "question": "Public good characteristic:",
+                "correct": "Non‑rivalrous & non‑excludable.",
+                "incorrect": ["Provided for profit.", "Only govt uses.", "Always expensive.", "Sold competitively."]
+            },
+            {
+                "question": "National defense is a public good because:",
+                "correct": "Non‑rival & non‑excludable.",
+                "incorrect": ["Cheap.", "Many firms provide.", "People can avoid paying.", "Only needed in war."]
+            },
+            {
+                "question": "Free‑rider problem:",
+                "correct": "People benefit without paying.",
+                "incorrect": ["Firm gives free goods.", "Govt pays for all.", "Store sale.", "Rival but excludable."]
+            },
+            {
+                "question": "Why govt provides public goods?",
+                "correct": "Private firms cannot profit due to free‑riders.",
+                "incorrect": ["Govt is better.", "Consumers dislike them.", "Tradition.", "International law."]
+            },
+            {
+                "question": "Market regulation:",
+                "correct": "Govt rules to fix failures & protect consumers.",
+                "incorrect": ["Setting all prices.", "Owning all firms.", "Eliminating business.", "Free market."]
+            },
+            {
+                "question": "Motivating and directing employees is:",
+                "correct": "Leading.",
+                "incorrect": ["Planning.", "Organizing.", "Controlling.", "Budgeting."]
+            },
+            {
+                "question": "Existence of firms because:",
+                "correct": "Reduce transaction costs.",
+                "incorrect": ["Create managerial jobs.", "Pay taxes.", "Compete for fun.", "Avoid resources."]
+            },
+            {
+                "question": "Who elects board of directors?",
+                "correct": "Shareholders.",
+                "incorrect": ["Managers.", "Govt.", "Employees.", "Customers."]
+            },
+            {
+                "question": "LLC combines:",
+                "correct": "Partnership + corporation.",
+                "incorrect": ["Monopoly + oligopoly.", "Sole prop + charity.", "Public + private good.", "Domestic + intl."]
+            },
+            {
+                "question": "Value of a good relates to:",
+                "correct": "Exchange power.",
+                "incorrect": ["Color.", "Maker story.", "Advertising.", "Age."]
+            },
+            {
+                "question": "Saving purchasing power is money as:",
+                "correct": "Store of value.",
+                "incorrect": ["Medium.", "Unit of account.", "Deferred payment.", "Barter tool."]
+            },
+            {
+                "question": "Inflation reduces money as:",
+                "correct": "Store of value.",
+                "incorrect": ["Medium.", "Unit of account.", "Legal tender.", "Barter."]
+            },
+            {
+                "question": "Purpose of central bank:",
+                "correct": "Manage money supply & interest rates.",
+                "incorrect": ["Give consumer loans.", "Compete.", "Set all prices.", "Own industries."]
+            },
+            {
+                "question": "Market w/ many buyers, one seller:",
+                "correct": "Monopoly.",
+                "incorrect": ["Oligopoly.", "Monopolistic comp.", "Perfect comp.", "Duopoly."]
+            },
+            {
+                "question": "In perfect competition firm demand curve:",
+                "correct": "Perfectly elastic.",
+                "incorrect": ["Perfectly inelastic.", "Downward sloping.", "Upward sloping.", "U‑shaped."]
+            },
+            {
+                "question": "Natural monopoly:",
+                "correct": "One firm lowest cost for whole market.",
+                "incorrect": ["Govt created.", "New invention.", "Oldest firm.", "No barriers."]
+            },
+            {
+                "question": "Price discrimination:",
+                "correct": "Different prices to different customers.",
+                "incorrect": ["Same price.", "Race discrimination.", "Lower quality.", "Competition law."]
+            },
+            {
+                "question": "Monopolistic comp price control:",
+                "correct": "Differentiated products.",
+                "incorrect": ["Only seller.", "Price taker.", "Govt allows.", "Low cost."]
+            },
+            {
+                "question": "Four‑firm concentration ratio:",
+                "correct": "Market share of four largest firms.",
+                "incorrect": ["Profit of four firms.", "Employees.", "Exports.", "Taxes."]
+            },
+            {
+                "question": "Oligopoly firms engage in:",
+                "correct": "Strategic behavior.",
+                "incorrect": ["Ignore rivals.", "No branding.", "Price taker.", "No barriers."]
+            },
+            {
+                "question": "Labor demand derived because:",
+                "correct": "Depends on demand for output.",
+                "incorrect": ["Govt policy.", "Workers want jobs.", "From supply.", "Weather."]
+            },
+            {
+                "question": "Minimum wage above equilibrium causes:",
+                "correct": "Labor surplus.",
+                "incorrect": ["Shortage.", "No change.", "More demand.", "Lower prices."]
+            },
+            {
+                "question": "Return to entrepreneurship:",
+                "correct": "Profit.",
+                "incorrect": ["Interest.", "Rent.", "Wage.", "Salary."]
+            },
+            {
+                "question": "Physical capital:",
+                "correct": "Tools/machinery.",
+                "incorrect": ["Money & stocks.", "Natural resources.", "Human capital.", "Not used."]
+            },
+            {
+                "question": "Gini from 0.2 → 0.4:",
+                "correct": "Inequality increased.",
+                "incorrect": ["Decreased.", "Avg income ↑.", "Avg income ↓.", "Population ↑."]
+            },
+            {
+                "question": "Regressive tax:",
+                "correct": "Rate ↓ as income ↑.",
+                "incorrect": ["Rate ↑.", "Same rate.", "Only rich pay.", "Only companies."]
+            },
+            {
+                "question": "Positive externality:",
+                "correct": "Third party benefits.",
+                "incorrect": ["Only buyer/seller benefit.", "Profit.", "Budget surplus.", "Positive review."]
+            },
+            {
+                "question": "Vaccinations:",
+                "correct": "Reduce disease spread.",
+                "incorrect": ["Protect only user.", "Expensive.", "Side effects.", "Private only."]
+            },
+            {
+                "question": "Fix positive externality:",
+                "correct": "Subsidy.",
+                "incorrect": ["Tax.", "Ban.", "Ignore.", "Max price."]
+            },
+            {
+                "question": "Risk neutral:",
+                "correct": "EV‑based decisions.",
+                "incorrect": ["Avoid risk.", "Seek risk.", "Buy insurance.", "Never calculate."]
+            },
+            {
+                "question": "Diversification:",
+                "correct": "Reduce risk by spreading.",
+                "incorrect": ["Increase risk.", "One stock.", "Avoid taxes.", "Save time."]
+            },
+            {
+                "question": "Public vs private good:",
+                "correct": "Non‑rival & non‑excludable.",
+                "incorrect": ["Rival & excludable.", "Govt only.", "Expensive.", "Rich only."]
+            },
+            {
+                "question": "Lighthouse example:",
+                "correct": "Non‑rival + hard to exclude.",
+                "incorrect": ["Govt ships.", "Cheap.", "Private only.", "Rival."]
+            },
+            {
+                "question": "Govt role:",
+                "correct": "Fix failures & provide public goods.",
+                "incorrect": ["Own industries.", "Set prices.", "Remove property.", "Control firms."]
+            },
+            {
+                "question": "Government Subsidy",
+                "correct": "A payment to encourage activity.",
+                "incorrect": ["Tax on imports.", "Fine.", "Loan.", "Public good."]
+            },
+            {
+                "question": "What is the main difference between accounting profit and economic profit?",
+                "correct": "Economic profit subtracts both explicit and implicit costs, while accounting profit only subtracts explicit costs.",
+                "incorrect": ["Accounting profit is always larger than economic profit.", "Economic profit is the profit reported to the tax authority.", "Accounting profit includes opportunity costs.", "There is no difference between them."]
+            },
+            {
+                "question": "The 'short run' in production is defined as a period where:",
+                "correct": "At least one factor of production is fixed.",
+                "incorrect": ["All factors of production are variable.", "No production takes place.", "The firm is making losses.", "The government controls output."]
+            },
+            {
+                "question": "The law of diminishing returns states that:",
+                "correct": "As more of a variable input is added to a fixed input, the additional output will eventually decrease.",
+                "incorrect": ["As a firm grows larger, its profits will always decrease.", "Consuming more of a good gives less satisfaction.", "Demand always slopes downward.", "Prices always fall over time."]
+            },
+            {
+                "question": "Economies of scale occur when:",
+                "correct": "Long-run average total cost decreases as output increases.",
+                "incorrect": ["Short-run marginal cost increases.", "Long-run average cost increases with output.", "A firm becomes too small.", "The government regulates an industry."]
+            },
+            {
+                "question": "Which cost curve is U-shaped in the short run?",
+                "correct": "Average Total Cost",
+                "incorrect": ["Total Fixed Cost", "Marginal Revenue", "Total Variable Cost", "Average Fixed Cost"]
+            },
+            {
+                "question": "A firm should shut down in the short run if:",
+                "correct": "Price is less than average variable cost.",
+                "incorrect": ["Price is less than average fixed cost.", "Total revenue is less than total cost.", "It is making zero economic profit.", "It faces competition."]
+            },
+            {
+                "question": "In the long run, a perfectly competitive firm produces at the output where:",
+                "correct": "Price = Minimum of Average Total Cost.",
+                "incorrect": ["Price = Marginal Revenue.", "Marginal Cost = Average Variable Cost.", "Total Revenue is maximized.", "Average Fixed Cost is minimized."]
+            },
+            {
+                "question": "A monopolist maximizes profit by producing where:",
+                "correct": "Marginal Revenue = Marginal Cost.",
+                "incorrect": ["Price = Marginal Cost.", "Price = Average Total Cost.", "Marginal Revenue = Average Total Cost.", "Total Revenue = Total Cost."]
+            },
+            {
+                "question": "Compared to a perfectly competitive market, a monopoly produces:",
+                "correct": "Less output and charges a higher price.",
+                "incorrect": ["More output and charges a lower price.", "The same output at the same price.", "No output at all.", "An output where price equals marginal cost."]
+            },
+            {
+                "question": "Price discrimination allows a monopolist to:",
+                "correct": "Increase its profit by capturing consumer surplus.",
+                "incorrect": ["Decrease its costs of production.", "Help all consumers equally.", "Act like a perfectly competitive firm.", "Avoid all government regulations."]
+            },
+            {
+                "question": "In monopolistic competition, excess capacity means that firms produce:",
+                "correct": "At an output less than the one that minimizes average total cost.",
+                "incorrect": ["At the minimum point of their average total cost curve.", "More than the efficient scale.", "Only for the government.", "Without any costs."]
+            },
+            {
+                "question": "The kinked demand curve model in oligopoly explains:",
+                "correct": "Price rigidity (why prices tend to be stable).",
+                "incorrect": ["Why prices change every day.", "How firms maximize revenue.", "The behavior of a monopoly.", "Consumer demand in perfect competition."]
+            },
+            {
+                "question": "Game theory is often used to analyze oligopoly behavior because it:",
+                "correct": "Studies strategic interaction between firms.",
+                "incorrect": ["Calculates production costs.", "Measures consumer utility.", "Is used only in board games.", "Determines government policy."]
+            },
+            {
+                "question": "The 'Nash Equilibrium' in game theory is a situation where:",
+                "correct": "Each player chooses their best strategy, given the strategies of others.",
+                "incorrect": ["All players cooperate to get the best joint outcome.", "One player always wins.", "The government sets the rules.", "Players change their strategies randomly."]
+            },
+            {
+                "question": "The value of the marginal product of labor is calculated as:",
+                "correct": "Marginal Product of Labor x Price of Output.",
+                "incorrect": ["Wage rate x Hours worked.", "Total Revenue / Number of workers.", "Change in Total Cost / Change in Labor.", "Price of Output / Marginal Product."]
+            },
+            {
+                "question": "A firm in a competitive labor market will hire workers up to the point where:",
+                "correct": "Value of Marginal Product = Wage rate.",
+                "incorrect": ["Marginal Product = Total Product.", "Wage rate = Average Product.", "Value of Marginal Product = Price of capital.", "Wage rate = Price of output."]
+            },
+            {
+                "question": "An increase in the price of the output produced by labor will:",
+                "correct": "Increase the demand for labor.",
+                "incorrect": ["Decrease the demand for labor.", "Have no effect on labor demand.", "Decrease the supply of labor.", "Increase the supply of labor."]
+            },
+            {
+                "question": "The backward-bending supply curve of labor suggests that at very high wage rates:",
+                "correct": "People may choose to work less and enjoy more leisure.",
+                "incorrect": ["People will always work more hours.", "The demand for labor decreases.", "The wage rate becomes irrelevant.", "Firms stop hiring."]
+            },
+            {
+                "question": "Economic rent for labor is the:",
+                "correct": "Payment to a worker above the minimum amount needed to keep them in their current job.",
+                "incorrect": ["The minimum wage set by the government.", "The average wage in an economy.", "The wage paid for dangerous jobs.", "The same as the salary for every job."]
+            },
+            {
+                "question": "The main cause of wage differences across occupations is:",
+                "correct": "Differences in human capital and job conditions.",
+                "incorrect": ["Discrimination in all cases.", "Government wage controls.", "The fact that all workers are identical.", "Random chance."]
+            },
+            {
+                "question": "A Lorenz Curve that is further away from the line of equality indicates:",
+                "correct": "Greater income inequality.",
+                "incorrect": ["Less income inequality.", "Perfect income equality.", "A higher average income.", "A lower average income."]
+            },
+            {
+                "question": "Poverty is often measured as having an income below a certain:",
+                "correct": "Poverty line (threshold).",
+                "incorrect": ["Gini coefficient.", "Interest rate.", "Tax rate.", "Price level."]
+            },
+            {
+                "question": "A 'negative income tax' is a policy that:",
+                "correct": "Provides government payments to people whose income falls below a certain level.",
+                "incorrect": ["Taxes the poor at a higher rate than the rich.", "Is a tax only on negative externalities.", "Is another name for sales tax.", "Applies only to corporations."]
+            },
+            {
+                "question": "The 'Tragedy of the Commons' refers to:",
+                "correct": "The overuse of a common resource because no one owns it.",
+                "incorrect": ["A tragedy written by Shakespeare.", "The benefits of public goods.", "The problem of monopoly.", "The shortage of private goods."]
+            },
+            {
+                "question": "A government can address the Tragedy of the Commons by:",
+                "correct": "Establishing property rights or regulations.",
+                "incorrect": ["Giving subsidies to overuse the resource.", "Ignoring the problem.", "Selling the resource to a monopoly.", "Banning all use of the resource."]
+            },
+            {
+                "question": "Asymmetric information occurs when:",
+                "correct": "One party in a transaction has more or better information than the other.",
+                "incorrect": ["Both parties have perfect information.", "The government has all the information.", "Information is free for everyone.", "There is no information available."]
+            },
+            {
+                "question": "Moral hazard' is a problem that occurs after a transaction when:",
+                "correct": "One party changes their behavior in a risky way because they are protected.",
+                "incorrect": ["Both parties behave honestly.", "A product is of low quality.", "The government guarantees all loans.", "There is perfect competition."]
+            },
+            {
+                "question": "Adverse selection' occurs before a transaction when:",
+                "correct": "One party has hidden information about a risky characteristic.",
+                "incorrect": ["Both parties select the best possible deal.", "A buyer selects a product randomly.", "The government selects which firms can operate.", "There is symmetric information."]
+            },
+            {
+                "question": "A 'public good' is likely to be underprovided by the market because:",
+                "correct": "It is difficult to charge people for its use (free-rider problem).",
+                "incorrect": ["It is too easy to produce.", "There is too much demand for it.", "The government produces it efficiently.", "Private companies love to produce it."]
+            },
+            {
+                "question": "A 'quasi-public good' is a good that:",
+                "correct": "Has some but not all characteristics of a public good (e.g., excludable but non-rival).",
+                "incorrect": ["Is always provided by the government.", "Is the same as a private good.", "Has no value to society.", "Is only consumed in one country."]
+            },
+            {
+                "question": "The 'Coase Theorem' suggests that private bargaining can solve externality problems if:",
+                "correct": "Property rights are clearly defined and transaction costs are low.",
+                "incorrect": ["The government imposes a tax.", "There are many affected parties.", "Transaction costs are very high.", "The parties involved do not communicate."]
+            },
+            {
+                "question": "A 'Pigovian tax' is a tax designed to:",
+                "correct": "Correct a negative externality (e.g., a tax on pollution).",
+                "incorrect": ["Increase government revenue for general spending.", "Help a specific industry grow.", "Be paid only by the rich.", "Replace income tax."]
+            },
+            {
+                "question": "In the context of uncertainty, 'diversification' helps by:",
+                "correct": "Spreading risk across many independent events.",
+                "incorrect": ["Putting all resources in one high-return asset.", "Avoiding all risky investments.", "Relying on a single income source.", "Guaranteeing a fixed return."]
+            },
+            {
+                "question": "A 'risk-averse' person will always:",
+                "correct": "Prefer a certain outcome to a risky outcome with the same expected value.",
+                "incorrect": ["Prefer any risky outcome to a certain one.", "Be indifferent between a certain and a risky outcome.", "Avoid insurance.", "Enjoy gambling."]
+            },
+            {
+                "question": "The 'principal-agent problem' can be reduced by:",
+                "correct": "Creating incentives that align the agent's interests with the principal's.",
+                "incorrect": ["Ignoring the problem.", "Giving the agent complete freedom.", "Firing all agents.", "Eliminating all principals."]
+            },
+            {
+                "question": "A 'public choice' theory studies:",
+                "correct": "How government officials and voters make decisions.",
+                "incorrect": ["Consumer choices in the market.", "The production choices of firms.", "The choice between public and private goods.", "International trade agreements."]
+            },
+            {
+                "question": "Government failure can occur when:",
+                "correct": "Government intervention leads to a less efficient allocation of resources.",
+                "incorrect": ["The market solves all problems perfectly.", "There is perfect competition.", "Public goods are provided efficiently.", "There are no externalities."]
+            },
+            {
+                "question": "Deregulation' refers to the:",
+                "correct": "Reduction or removal of government regulations in an industry.",
+                "incorrect": ["Increase of government control over an industry.", "Creation of new public goods.", "Nationalization of private companies.", "Imposition of higher taxes."]
+            },
+            {
+                "question": "A 'natural monopoly' is often regulated by the government to:",
+                "correct": "Prevent the firm from charging excessively high prices.",
+                "incorrect": ["Help the firm earn more profit.", "Create more competition in the market.", "Drive the firm out of business.", "Reduce the quality of service."]
+            },
+            {
+                "question": "The 'deadweight loss' of a monopoly refers to the:",
+                "correct": "Loss of economic efficiency and total surplus due to reduced output.",
+                "incorrect": ["Loss of profit for the monopoly.", "Gain in consumer surplus.", "Tax revenue collected by the government.", "Cost of production for the firm."]
+            },
+            {
+                "question": "A 'patent' is a government-granted exclusive right to sell a new product for a limited time. This creates a temporary:",
+                "correct": "Monopoly",
+                "incorrect": ["Perfectly competitive market", "Oligopoly", "Market with no barriers to entry", "Public good"]
+            },
+            {
+                "question": "The 'break-even point' for a firm is where:",
+                "correct": "Total Revenue = Total Cost (economic profit is zero).",
+                "incorrect": ["Total Revenue = Variable Cost.", "Price = Marginal Cost.", "Marginal Revenue = Average Fixed Cost.", "The firm shuts down."]
+            },
+            {
+                "question": "In the long run, in perfect competition, price equals:",
+                "correct": "The minimum of average total cost.",
+                "incorrect": ["The average variable cost.", "The marginal revenue.", "The total cost.", "The fixed cost."]
+            },
+            {
+                "question": "A 'normal profit' is:",
+                "correct": "The minimum profit needed to keep a firm in business (part of total cost).",
+                "incorrect": ["An above-average profit.", "A loss.", "The profit reported on tax forms.", "The same as economic profit."]
+            },
+            {
+                "question": "A firm's 'shutdown point' in the short run is where:",
+                "correct": "Price equals minimum average variable cost.",
+                "incorrect": ["Price equals average fixed cost.", "Total revenue equals total fixed cost.", "Economic profit is positive.", "Marginal cost is zero."]
+            },
+            {
+                "question": "For a monopolist, marginal revenue is:",
+                "correct": "Less than price.",
+                "incorrect": ["Equal to price.", "Greater than price.", "Unrelated to price.", "Always zero."]
+            },
+            {
+                "question": "A 'contestable market' is one where:",
+                "correct": "Threat of potential entry keeps prices and profits low, even if there is only one firm.",
+                "incorrect": ["There is only one firm and no potential entrants.", "There are many firms with high barriers to entry.", "The government sets the price.", "Products are highly differentiated."]
+            },
+            {
+                "question": "The 'Herfindahl-Hirschman Index (HHI)' is a measure of:",
+                "correct": "Market concentration (sum of squares of market shares of all firms).",
+                "incorrect": ["Total industry profit.", "Consumer satisfaction.", "The level of technology in an industry.", "The number of employees in an industry."]
+            },
+            {
+                "question": "In the labor market, a union can increase wages by:",
+                "correct": "Restricting the supply of labor or increasing the demand for labor.",
+                "incorrect": ["Allowing more people to enter the profession.", "Reducing the demand for the product they produce.", "Supporting immigration of skilled workers.", "Lowering the marginal product of labor."]
+            },
+            {
+                "question": "Bilateral monopoly' in a labor market refers to a situation with:",
+                "correct": "One seller of labor (a union) and one buyer of labor (a single employer).",
+                "incorrect": ["Many sellers and many buyers of labor.", "One seller and many buyers.", "Many sellers and one buyer.", "A perfectly competitive labor market."]
+            },
+            {
+                "question": "The 'substitution effect' in labor supply suggests that a higher wage:",
+                "correct": "Makes work more attractive relative to leisure, encouraging more work.",
+                "incorrect": ["Makes leisure more attractive, encouraging less work.", "Has no effect on the decision to work.", "Always leads to fewer hours worked.", "Only affects high-income workers."]
+            },
+            {
+                "question": "The 'income effect' in labor supply suggests that a higher wage:",
+                "correct": "Allows a worker to afford more leisure, potentially leading to less work.",
+                "incorrect": ["Forces a worker to work more hours.", "Has no effect on the standard of living.", "Is the same as the substitution effect.", "Only applies to salaried workers."]
+            },
+            {
+                "question": "A 'means-tested' transfer payment is one that:",
+                "correct": "Is given only to people whose income is below a certain level.",
+                "incorrect": ["Is given to every citizen regardless of income.", "Is paid only to means of production.", "Is a type of tax.", "Is used only for education."]
+            },
+            {
+                "question": "The 'Lorenz Curve' graphs the cumulative share of income against the:",
+                "correct": "Cumulative share of households.",
+                "incorrect": ["Cumulative share of wealth.", "Gini coefficient.", "Poverty rate.", "Unemployment rate."]
+            },
+            {
+                "question": "A 'cap and trade' system is a government policy designed to reduce:",
+                "correct": "Negative externalities (like pollution) by setting a total cap and allowing trading of permits.",
+                "incorrect": ["Positive externalities by taxing them.", "The supply of public goods.", "The demand for private goods.", "Government regulation."]
+            },
+            {
+                "question": "The 'marginal rate of transformation' shows the rate at which:",
+                "correct": "One good can be technically transformed into another in production.",
+                "incorrect": ["A consumer is willing to substitute one good for another.", "Prices change over time.", "Income is transformed into consumption.", "Labor can be substituted for capital."]
+            },
+            {
+                "question": "The 'production possibilities frontier' (PPF) illustrates:",
+                "correct": "The maximum combination of two goods an economy can produce with given resources and technology.",
+                "incorrect": ["The actual level of production in an economy.", "The demand for two goods in a market.", "The distribution of income in a country.", "The rate of inflation."]
+            },
+            {
+                "question": "A point inside the PPF indicates:",
+                "correct": "Inefficiency or unemployed resources.",
+                "incorrect": ["Efficient production.", "An unattainable combination of goods.", "Economic growth.", "A point of consumer equilibrium."]
+            },
+            {
+                "question": "Economic growth is shown by:",
+                "correct": "An outward shift of the PPF.",
+                "incorrect": ["A movement along the PPF.", "A point inside the PPF.", "A point on the PPF.", "A downward shift of the PPF."]
+            },
+            {
+                "question": "The 'law of demand' states that, other things equal:",
+                "correct": "As price increases, quantity demanded decreases.",
+                "incorrect": ["As price increases, quantity demanded increases.", "Price and quantity demanded are unrelated.", "Demand is always constant.", "Supply determines demand."]
+            },
+            {
+                "question": "A 'normal good' is one for which demand:",
+                "correct": "Increases when consumer income increases.",
+                "incorrect": ["Decreases when consumer income increases.", "Is unaffected by consumer income.", "Is always inelastic.", "Is only bought by rich people."]
+            },
+            {
+                "question": "An 'inferior good' is one for which demand:",
+                "correct": "Decreases when consumer income increases.",
+                "incorrect": ["Increases when consumer income increases.", "Is unaffected by consumer income.", "Is always elastic.", "Is only bought by poor people."]
+            },
+            {
+                "question": "If two goods are substitutes, an increase in the price of one will:",
+                "correct": "Increase the demand for the other.",
+                "incorrect": ["Decrease the demand for the other.", "Have no effect on the demand for the other.", "Decrease the supply of the other.", "Increase the supply of the other."]
+            },
+            {
+                "question": "If two goods are complements, an increase in the price of one will:",
+                "correct": "Decrease the demand for the other.",
+                "incorrect": ["Increase the demand for the other.", "Have no effect on the demand for the other.", "Increase the supply of the other.", "Decrease the supply of the other."]
+            },
+            {
+                "question": "The 'price elasticity of demand' measures:",
+                "correct": "The responsiveness of quantity demanded to a change in price.",
+                "incorrect": ["The responsiveness of price to a change in demand.", "The slope of the demand curve.", "The level of consumer income.", "The cost of production."]
+            },
+            {
+                "question": "If demand is 'elastic', a price increase will lead to:",
+                "correct": "A decrease in total revenue.",
+                "incorrect": ["An increase in total revenue.", "No change in total revenue.", "An equal change in quantity.", "A shift in the demand curve."]
+            },
+            {
+                "question": "The 'cross-price elasticity of demand' measures the responsiveness of demand for one good to:",
+                "correct": "A change in the price of another good.",
+                "incorrect": ["A change in its own price.", "A change in consumer income.", "A change in production cost.", "A change in weather."]
+            },
+            {
+                "question": "A 'price ceiling' is a legal maximum price. If it is set below the equilibrium price, it causes:",
+                "correct": "A shortage.",
+                "incorrect": ["A surplus.", "Equilibrium.", "An increase in supply.", "A decrease in demand."]
+            },
+            {
+                "question": "A 'price floor' is a legal minimum price. If it is set above the equilibrium price, it causes:",
+                "correct": "A surplus.",
+                "incorrect": ["A shortage.", "Equilibrium.", "A decrease in supply.", "An increase in demand."]
+            },
+            {
+                "question": "The 'incidence' of a tax refers to:",
+                "correct": "Who ultimately bears the burden of the tax.",
+                "incorrect": ["The date the tax is due.", "The government agency that collects the tax.", "The legal requirement to pay the tax.", "The amount of revenue from the tax."]
+            },
+            {
+                "question": "Consumer surplus is the:",
+                "correct": "Difference between what a consumer is willing to pay and what they actually pay.",
+                "incorrect": ["Total amount spent by a consumer.", "Profit made by a producer.", "Tax revenue from a sale.", "Cost of producing a good."]
+            },
+            {
+                "question": "Producer surplus is the:",
+                "correct": "Difference between the market price and the minimum price a producer is willing to accept.",
+                "incorrect": ["Total revenue of a producer.", "Consumer's gain from trade.", "Tax paid by a producer.", "Wage paid to workers."]
+            },
+            {
+                "question": "Total surplus in a market is:",
+                "correct": "Consumer surplus + Producer surplus.",
+                "incorrect": ["Consumer surplus - Producer surplus.", "Producer surplus - Consumer surplus.", "The tax revenue.", "The deadweight loss."]
+            },
+            {
+                "question": "A market is 'Pareto efficient' if:",
+                "correct": "It is impossible to make someone better off without making someone else worse off.",
+                "incorrect": ["Everyone is equally well off.", "The government intervenes.", "There is a monopoly.", "There is a positive externality."]
+            },
+            {
+                "question": "A 'utility' in economics refers to:",
+                "correct": "The satisfaction or happiness gained from consuming a good or service.",
+                "incorrect": ["The usefulness of a product.", "The cost of a product.", "A public service company.", "The price of a product."]
+            },
+            {
+                "question": "The 'law of diminishing marginal utility' states that:",
+                "correct": "As a person consumes more of a good, the additional satisfaction from each extra unit decreases.",
+                "incorrect": ["Total utility always decreases with consumption.", "Marginal utility is always constant.", "Utility can be measured precisely in units.", "People should only consume one good."]
+            },
+            {
+                "question": "A 'budget constraint' shows:",
+                "correct": "The combination of goods a consumer can afford given their income and prices.",
+                "incorrect": ["The consumer's preferences.", "The producer's costs.", "The government's budget.", "The level of utility."]
+            },
+            {
+                "question": "An 'indifference curve' shows:",
+                "correct": "Combinations of two goods that give the consumer the same level of satisfaction.",
+                "incorrect": ["Combinations of two goods that the consumer can afford.", "The consumer's budget line.", "The production possibilities.", "The demand curve."]
+            },
+            {
+                "question": "The point where the budget line is tangent to an indifference curve represents:",
+                "correct": "The consumer's optimal choice (utility maximization).",
+                "incorrect": ["A point of inefficiency.", "A point outside the budget set.", "The producer's equilibrium.", "The market equilibrium."]
+            },
+            {
+                "question": "The 'income effect' of a price change refers to the change in consumption due to:",
+                "correct": "The change in purchasing power (real income).",
+                "incorrect": ["The change in relative prices only.", "A shift in preferences.", "An increase in money income.", "A decrease in money income."]
+            },
+            {
+                "question": "The 'substitution effect' of a price change refers to the change in consumption due to:",
+                "correct": "The change in relative prices, holding real income constant.",
+                "incorrect": ["The change in purchasing power.", "A shift in the demand curve.", "A change in consumer tastes.", "A change in the price of an unrelated good."]
+            },
+            {
+                "question": "A 'Giffen good' is a special type of inferior good for which:",
+                "correct": "The income effect is so strong that it outweighs the substitution effect, leading to an upward-sloping demand curve.",
+                "incorrect": ["Demand is always elastic.", "The substitution effect is zero.", "It is always a normal good.", "It is a public good."]
+            },
+            {
+                "question": "The 'theory of consumer choice' is based on the assumption that consumers:",
+                "correct": "Aim to maximize their utility given their budget constraint.",
+                "incorrect": ["Aim to spend all their money randomly.", "Do not care about prices.", "Always buy the cheapest good.", "Are influenced only by advertising."]
+            },
+            {
+                "question": "An 'isocost line' shows:",
+                "correct": "All combinations of inputs (like labor and capital) that cost the same total amount.",
+                "incorrect": ["All combinations of outputs that can be produced.", "The consumer's budget line for goods.", "The production function.", "The demand for inputs."]
+            },
+            {
+                "question": "An 'isoquant' shows:",
+                "correct": "All combinations of inputs that can produce the same level of output.",
+                "incorrect": ["All combinations of outputs that yield the same revenue.", "The cost of production for different outputs.", "The consumer's indifference curve.", "The market supply curve."]
+            },
+            {
+                "question": "The 'marginal rate of technical substitution (MRTS)' is the rate at which a firm can substitute one input for another while:",
+                "correct": "Keeping output constant.",
+                "incorrect": ["Increasing output.", "Decreasing costs.", "Keeping costs constant.", "Changing the technology."]
+            },
+            {
+                "question": "A firm's 'expansion path' shows:",
+                "correct": "The cost-minimizing combinations of inputs for different levels of output.",
+                "incorrect": ["The path of increasing prices.", "The consumer's income expansion.", "The growth of the economy.", "The demand curve for its product."]
+            },
+            {
+                "question": "Economies of scope exist when:",
+                "correct": "It is cheaper to produce two products together than separately.",
+                "incorrect": ["A firm becomes too large.", "A firm only produces one product.", "There are no fixed costs.", "The government provides subsidies."]
+            },
+            {
+                "question": "A 'learning curve' shows that:",
+                "correct": "As cumulative output increases, average cost decreases due to gained experience.",
+                "incorrect": ["Learning is always expensive.", "Costs increase with experience.", "There is no relationship between output and cost.", "It applies only to service industries."]
+            },
+            {
+                "question": "In a competitive market, the market supply curve in the short run is the:",
+                "correct": "Horizontal sum of individual firms' marginal cost curves (above AVC).",
+                "incorrect": ["Vertical sum of individual demand curves.", "Average cost curve of the largest firm.", "Marginal revenue curve of the industry.", "Demand curve of the consumers."]
+            },
+            {
+                "question": "A 'constant-cost industry' is one where:",
+                "correct": "Input prices do not change as the industry expands, so the long-run supply curve is horizontal.",
+                "incorrect": ["Input prices increase as the industry expands.", "Input prices decrease as the industry expands.", "The long-run supply curve is downward sloping.", "There is only one firm."]
+            },
+            {
+                "question": "A 'pecuniary externality' is:",
+                "correct": "An externality that works through market prices (e.g., an increase in demand for an input raises its price for others).",
+                "incorrect": ["A technological externality like pollution.", "A positive consumption externality.", "The same as a public good.", "Not a real economic concept."]
+            },
+            {
+                "question": "The 'second theorem of welfare economics' states that:",
+                "correct": "Any desired distribution of welfare can be achieved by lump-sum transfers and market competition.",
+                "incorrect": ["Markets always lead to a fair distribution of income.", "Government intervention is never needed.", "Externalities are always present.", "Public goods cannot be provided efficiently."]
+            },
+            {
+                "question": "A 'Lindahl tax' is a theoretical tax for financing a public good where:",
+                "correct": "Each person pays according to their marginal benefit from the public good.",
+                "incorrect": ["Everyone pays the same amount.", "Only the rich pay.", "It is a regressive tax.", "It is applied only to private goods."]
+            },
+            {
+                "question": "The 'Samuelson condition' for the efficient provision of a public good is that:",
+                "correct": "The sum of the marginal rates of substitution (MRS) of all consumers equals the marginal rate of transformation (MRT).",
+                "incorrect": ["The MRS of one consumer equals the MRT.", "The MRS equals the price ratio.", "The MRT is zero.", "The good should not be produced."]
+            },
+            {
+                "question": "Arrow's Impossibility Theorem suggests that:",
+                "correct": "It is impossible to create a perfect social welfare function that reflects individual preferences perfectly under certain conditions.",
+                "incorrect": ["Social choices are always easy and consistent.", "Governments always make the right decisions.", "Consumer choice is impossible to model.", "Markets always fail."]
+            },
+            {
+                "question": "Rational ignorance refers to the idea that:",
+                "correct": "It is rational for a voter to remain uninformed about politics because the cost of becoming informed outweighs the benefit.",
+                "incorrect": ["Voters are always irrational.", "Consumers never seek information.", "Producers hide information.", "Education is not important."]
+            },
+            {
+                "question": "The 'median voter theorem' predicts that in a democracy, politicians will tend to:",
+                "correct": "Adopt policies favored by the median voter.",
+                "incorrect": ["Adopt policies favored by the richest voter.", "Ignore all voters.", "Adopt random policies.", "Follow only international advice."]
+            },
+            {
+                "question": "Government failure can result from:",
+                "correct": "Rent-seeking behavior by special interest groups.",
+                "incorrect": ["Perfect information among voters.", "The absence of any regulation.", "Efficient market outcomes.", "The provision of public goods."]
+            },
+            {
+                "question": "Privatization refers to the:",
+                "correct": "Transfer of government-owned assets to the private sector.",
+                "incorrect": ["Increase of government ownership.", "Creation of new public goods.", "Nationalization of private companies.", "Imposition of price controls."]
+            }
+        ];
+
+        // State tracking
+        let userAnswers = {};
+        let questions = [];
+        
+        // DOM elements
+        const questionsList = document.getElementById('questionsList');
+        const totalQuestionsEl = document.getElementById('totalQuestions');
+        const correctCountEl = document.getElementById('correctCount');
+        const incorrectCountEl = document.getElementById('incorrectCount');
+        const unansweredCountEl = document.getElementById('unansweredCount');
+        const resetBtn = document.getElementById('resetBtn');
+        const showAllBtn = document.getElementById('showAllBtn');
+        const hideAllBtn = document.getElementById('hideAllBtn');
+        const jumpToQuestionBtn = document.getElementById('jumpToQuestion');
+        const questionJumpInput = document.getElementById('questionJump');
+        
+        // Initialize the app
+        function init() {
+            // Prepare questions with randomized options
+            questions = questionsData.map((q, index) => {
+                return {
+                    id: index,
+                    text: q.question,
+                    correctAnswer: q.correct,
+                    options: shuffleArray([q.correct, ...q.incorrect]),
+                    correctIndex: 0 // Will be updated after shuffle
+                };
+            });
+            
+            // Update correct index after shuffle
+            questions.forEach(q => {
+                q.correctIndex = q.options.indexOf(q.correctAnswer);
+            });
+            
+            // Initialize user answers
+            questions.forEach(q => {
+                userAnswers[q.id] = {
+                    selected: null,
+                    isCorrect: false
+                };
+            });
+            
+            // Render questions
+            renderQuestions();
+            updateStats();
+        }
+        
+        // Fisher-Yates shuffle algorithm
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        // Render all questions
+        function renderQuestions() {
+            questionsList.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'question-container';
+                questionEl.id = `question-${q.id}`;
+                
+                const status = userAnswers[q.id].selected === null ? 'unanswered' : 
+                              userAnswers[q.id].isCorrect ? 'correct' : 'incorrect';
+                
+                questionEl.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-status ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="options-container">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option ${userAnswers[q.id].selected === optIndex ? 'selected' : ''} ${userAnswers[q.id].selected !== null && optIndex === q.correctIndex ? 'correct-answer' : ''} ${userAnswers[q.id].selected === optIndex && !userAnswers[q.id].isCorrect ? 'incorrect-answer' : ''}" 
+                                 data-question-id="${q.id}" data-option-index="${optIndex}">
+                                <div class="option-letter">${String.fromCharCode(65 + optIndex)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${userAnswers[q.id].selected !== null ? `
+                        <div class="feedback ${userAnswers[q.id].isCorrect ? 'correct-feedback' : 'incorrect-feedback'}">
+                            ${userAnswers[q.id].isCorrect ? 
+                                '<strong>Correct!</strong> Well done.' : 
+                                `<strong>Incorrect.</strong> The correct answer is: <strong>${q.correctAnswer}</strong>`}
+                        </div>
+                    ` : ''}
+                    ${userAnswers[q.id].selected === null ? `
+                        <button class="show-answer" data-question-id="${q.id}">Show Answer</button>
+                    ` : ''}
+                `;
+                
+                questionsList.appendChild(questionEl);
+            });
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            // Add event listeners to "Show Answer" buttons
+            document.querySelectorAll('.show-answer').forEach(button => {
+                button.addEventListener('click', handleShowAnswer);
+            });
+            
+            // Update total questions count
+            totalQuestionsEl.textContent = questions.length;
+        }
+        
+        // Handle option selection
+        function handleOptionClick(e) {
+            const questionId = parseInt(e.currentTarget.dataset.questionId);
+            const optionIndex = parseInt(e.currentTarget.dataset.optionIndex);
+            
+            // Check if already answered
+            if (userAnswers[questionId].selected !== null) return;
+            
+            // Update user answer
+            userAnswers[questionId].selected = optionIndex;
+            userAnswers[questionId].isCorrect = optionIndex === questions[questionId].correctIndex;
+            
+            // Re-render the question to show feedback
+            renderQuestions();
+            updateStats();
+        }
+        
+        // Handle "Show Answer" button click
+        function handleShowAnswer(e) {
+            const questionId = parseInt(e.currentTarget.dataset.questionId);
+            
+            // Mark as answered (incorrect) and show correct answer
+            userAnswers[questionId].selected = -1; // Special value for "showed answer"
+            userAnswers[questionId].isCorrect = false;
+            
+            // Re-render the question to show answer
+            renderQuestions();
+            updateStats();
+        }
+        
+        // Update statistics
+        function updateStats() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let unansweredCount = 0;
+            
+            questions.forEach(q => {
+                const answer = userAnswers[q.id];
+                if (answer.selected === null) {
+                    unansweredCount++;
+                } else if (answer.isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+            });
+            
+            correctCountEl.textContent = correctCount;
+            incorrectCountEl.textContent = incorrectCount;
+            unansweredCountEl.textContent = unansweredCount;
+        }
+        
+        // Reset all answers
+        function resetAll() {
+            questions.forEach(q => {
+                userAnswers[q.id] = {
+                    selected: null,
+                    isCorrect: false
+                };
+            });
+            
+            // Re-shuffle options for each question
+            questions.forEach(q => {
+                q.options = shuffleArray([q.correctAnswer, ...questionsData[q.id].incorrect]);
+                q.correctIndex = q.options.indexOf(q.correctAnswer);
+            });
+            
+            renderQuestions();
+            updateStats();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Show all answers
+        function showAllAnswers() {
+            questions.forEach(q => {
+                if (userAnswers[q.id].selected === null) {
+                    userAnswers[q.id].selected = q.correctIndex;
+                    userAnswers[q.id].isCorrect = true;
+                }
+            });
+            
+            renderQuestions();
+            updateStats();
+        }
+        
+        // Hide all answers (reset without reshuffling)
+        function hideAllAnswers() {
+            questions.forEach(q => {
+                userAnswers[q.id] = {
+                    selected: null,
+                    isCorrect: false
+                };
+            });
+            
+            renderQuestions();
+            updateStats();
+        }
+        
+        // Jump to specific question
+        function jumpToQuestion() {
+            const questionNum = parseInt(questionJumpInput.value);
+            if (questionNum >= 1 && questionNum <= questions.length) {
+                const questionId = questionNum - 1;
+                const questionElement = document.getElementById(`question-${questionId}`);
+                if (questionElement) {
+                    questionElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Add highlight effect
+                    questionElement.style.boxShadow = '0 0 0 3px rgba(52, 152, 219, 0.5)';
+                    setTimeout(() => {
+                        questionElement.style.boxShadow = '';
+                    }, 2000);
+                }
+            } else {
+                alert(`Please enter a number between 1 and ${questions.length}`);
+            }
+        }
+        
+        // Event listeners for control buttons
+        resetBtn.addEventListener('click', resetAll);
+        showAllBtn.addEventListener('click', showAllAnswers);
+        hideAllBtn.addEventListener('click', hideAllAnswers);
+        jumpToQuestionBtn.addEventListener('click', jumpToQuestion);
+        questionJumpInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                jumpToQuestion();
+            }
+        });
+        
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
